@@ -63,7 +63,10 @@ jobs:
 
       - name: Run repoclosure on oVirt Master Snapshot from resources.ovirt.org
         run: |
-            dnf repoclosure --newest --refresh \
+            # best=True (default on el9/el10) prunes the available set to the
+            # globally newest packages, which breaks --newest checks against
+            # repos that still carry older package versions.
+            dnf repoclosure --newest --refresh --nobest \
               --check ovirt-master-snapshot \
               --repo appstream \
               --repo baseos \
@@ -122,7 +125,10 @@ jobs:
 
       - name: Run repoclosure on CentOS Virtualization SIG - oVirt 45 - testing
         run: |
-            dnf repoclosure --newest --refresh \
+            # best=True (default on el9/el10) prunes the available set to the
+            # globally newest packages, which breaks --newest checks against
+            # repos that still carry older package versions.
+            dnf repoclosure --newest --refresh --nobest \
               --repo centos-ovirt45 \
               --check centos-ovirt45-testing \
               --repo ovirt-45-upstream \

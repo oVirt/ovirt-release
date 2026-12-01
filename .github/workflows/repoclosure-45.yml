@@ -71,7 +71,10 @@ jobs:
 
       - name: Run repoclosure on oVirt 4.5 Released content
         run: |
-            dnf repoclosure --newest --refresh \
+            # best=True (default on el9/el10) prunes the available set to the
+            # globally newest packages, which breaks --newest checks against
+            # repos that still carry older package versions.
+            dnf repoclosure --newest --refresh --nobest \
               --check centos-ovirt45 \
               --check ovirt-45-upstream \
               ${{ matrix.additional_repos_os }} \

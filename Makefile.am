@@ -20,22 +20,13 @@
 
 AUTOMAKE_OPTIONS = foreign 1.9
 
-SUBDIRS = \
-	host-node \
-	$(NULL)
-
 EXTRA_DIST = \
 	autogen.sh \
-	gpl-2.0.txt \
 	lgpl-2.1.txt \
 	LICENSE-2.0.txt \
 	LICENSE.md \
-	node-optional.el9.repo \
-	node-optional.el10.repo \
 	ovirt-release-master.spec \
 	ovirt-release-master.spec.in \
-	ovirt-release-host-node.spec.in \
-	ovirt-release-host-node.spec \
 	README.md \
 	$(NULL)
 
@@ -47,8 +38,6 @@ pkgdata_DATA = \
 	ovirt-el10-stream-ppc64le-deps.repo \
 	ovirt-el10-stream-s390x-deps.repo \
 	ovirt-el10-stream-x86_64-deps.repo \
-	node-optional.el9.repo \
-	node-optional.el10.repo \
 	$(NULL)
 
 dist_pkgdata_DATA = \

@@ -7,7 +7,6 @@ configure
 install-sh
 missing
 /Makefile
-/host-node/Makefile
 ## folders
 autom4te.cache
 rpmbuild

@@ -15,7 +15,6 @@ env:
   NON_CBS_PACKAGES: >
     --pkg java-client-kubevirt
     --pkg java-ovirt-engine-sdk4
-    --pkg ovirt-node-ng-image-update
     --pkg ovirt-engine-appliance
 
 jobs:

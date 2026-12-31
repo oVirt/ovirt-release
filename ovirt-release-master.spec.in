@@ -72,11 +72,6 @@ install -d 755 "%{buildroot}%{_sysconfdir}/yum.repos.d"
 touch "%{buildroot}%{_sysconfdir}/yum.repos.d/ovirt-%{ovirt_version}-snapshot.repo"
 touch "%{buildroot}%{_sysconfdir}/yum.repos.d/ovirt-%{ovirt_version}-dependencies.repo"
 
-rm -f "%{buildroot}/usr/lib/systemd/system-preset/98-ovirt-host-node.preset"
-rm -rf "%{buildroot}/usr/share/ovirt-release-host-node"
-rm -f "%{buildroot}/usr/share/ovirt-release-master/node-optional.el9.repo"
-rm -f "%{buildroot}/usr/share/ovirt-release-master/node-optional.el10.repo"
-
 %post
 DISTVER="$(rpm --eval "%%dist"|cut -c2-)"
 CENTOS="$(rpm --eval "%%centos")"
@@ -115,8 +110,6 @@ fi
 
 if [ $CENTOS -ge 10 ]
 then
-	# node not available on el10
-	dnf config-manager --set-disabled ovirt-node-master-snapshot
 	# Enable EPEL if it would have been disabled
 	if [ -f /etc/yum.repos.d/epel.repo ] ; then
 		dnf config-manager --set-enabled epel

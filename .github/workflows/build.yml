@@ -75,7 +75,6 @@ jobs:
               SUFFIX=".$(date --utc +%Y%m%d%H%M%S).git$(git rev-parse --short HEAD)"
             fi
             rpmbuild -D "_topdir ${PWD}/tmp.repos" -D "release_suffix ${SUFFIX}" -ba ovirt-release-master.spec
-            rpmbuild -D "_topdir ${PWD}/tmp.repos" -D "release_suffix ${SUFFIX}" -ba ovirt-release-host-node.spec
 
       - name: Collect artifacts
         run: |
@@ -86,7 +85,7 @@ jobs:
       - name: Test install
         run: |
             dnf install -y exported-artifacts/ovirt-release-master-4*noarch.rpm
-            dnf --downloadonly install -y exported-artifacts/*noarch.rpm exported-artifacts/*x86_64.rpm
+            find exported-artifacts/ -iname '*noarch.rpm' -o -iname '*x86_64.rpm' | xargs dnf --downloadonly install -y
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
